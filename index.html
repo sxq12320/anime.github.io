@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>映像志 · Anime Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ── LOADER ── -->
+<div id="loader">
+  <div class="loader-ring"></div>
+  <p class="loader-text">映像志</p>
+</div>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <span class="logo-mark">映</span>
+      <span class="logo-text">映像志</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#featured" class="nav-link">精选</a></li>
+      <li><a href="#collection" class="nav-link">收藏</a></li>
+      <li><a href="#reviews" class="nav-link">影评</a></li>
+      <li><a href="#add" class="nav-link">添加</a></li>
+    </ul>
+    <button class="nav-add-btn" onclick="scrollToAdd()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      添加作品
+    </button>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="hero-grid-lines"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Personal Anime Archive
+    </div>
+    <h1 class="hero-title">
+      <span class="title-line">那些年</span>
+      <span class="title-line accent">看过的番</span>
+    </h1>
+    <p class="hero-desc">收录每一部击中过灵魂的动漫，记录那些深夜被故事照亮的瞬间。</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('featured').scrollIntoView({behavior:'smooth'})">
+        开始浏览
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button class="btn-ghost" onclick="scrollToAdd()">添加作品</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="stat-n" data-target="12">0</span><span class="stat-l">部作品</span></div>
+      <div class="stat-divider"></div>
+      <div class="hero-stat"><span class="stat-n">9.1</span><span class="stat-l">平均评分</span></div>
+      <div class="stat-divider"></div>
+      <div class="hero-stat"><span class="stat-n">847</span><span class="stat-l">集看完</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card-stack" id="heroStack"></div>
+  </div>
+</section>
+
+<!-- ── FEATURED ── -->
+<section class="section" id="featured">
+  <div class="container">
+    <div class="section-label">01 · 精选推荐</div>
+    <h2 class="section-title">Top <em>Picks</em></h2>
+    <div class="featured-grid" id="featuredGrid"></div>
+  </div>
+</section>
+
+<!-- ── COLLECTION ── -->
+<section class="section section-alt" id="collection">
+  <div class="container">
+    <div class="section-label">02 · 全部收藏</div>
+    <h2 class="section-title">Collection</h2>
+    <div class="filter-row" id="filterRow">
+      <button class="chip active" data-filter="all">全部</button>
+      <button class="chip" data-filter="神作">神作</button>
+      <button class="chip" data-filter="心理">心理</button>
+      <button class="chip" data-filter="战斗">战斗</button>
+      <button class="chip" data-filter="日常">日常</button>
+      <button class="chip" data-filter="科幻">科幻</button>
+    </div>
+    <div class="anime-grid" id="animeGrid"></div>
+  </div>
+</section>
+
+<!-- ── REVIEWS ── -->
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="section-label">03 · 观后感</div>
+    <h2 class="section-title">Reviews</h2>
+    <div class="reviews-list" id="reviewsList"></div>
+  </div>
+</section>
+
+<!-- ── ADD ── -->
+<section class="section section-alt" id="add">
+  <div class="container">
+    <div class="section-label">04 · 加入收藏</div>
+    <h2 class="section-title">Add <em>New</em></h2>
+    <div class="add-layout">
+      <div class="add-form-wrap glass-card">
+        <div class="form-group">
+          <label class="form-label">作品名称</label>
+          <input class="form-input" id="fTitle" placeholder="葬送的芙莉莲" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">英文名</label>
+            <input class="form-input" id="fEn" placeholder="Frieren" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">年份</label>
+            <input class="form-input" id="fYear" placeholder="2023" type="number" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">评分</label>
+            <input class="form-input" id="fScore" placeholder="9.7" type="number" step="0.1" min="0" max="10" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">标签</label>
+            <select class="form-input" id="fTag">
+              <option value="日常">日常</option>
+              <option value="战斗">战斗</option>
+              <option value="心理">心理</option>
+              <option value="科幻">科幻</option>
+              <option value="神作">神作</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">我的影评（选填）</label>
+          <textarea class="form-input form-textarea" id="fReview" placeholder="写下你的感受..."></textarea>
+        </div>
+        <button class="btn-primary full-width" id="addBtn" onclick="addAnime()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          加入收藏
+        </button>
+      </div>
+      <div class="add-info">
+        <div class="add-info-icon">✦</div>
+        <h3 class="add-info-title">记录每一次<br>被动漫击中的瞬间</h3>
+        <p class="add-info-text">动漫是另一种形式的文学与哲学。在这里留下你看过的每一部作品，以及那些难以言说的感受。</p>
+        <div class="add-tips">
+          <div class="tip-item">
+            <span class="tip-icon">🔍</span>
+            <span>自动从 MyAnimeList 拉取封面图</span>
+          </div>
+          <div class="tip-item">
+            <span class="tip-icon">💾</span>
+            <span>数据保存在本地，刷新不丢失</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="footer-logo">映像志</span>
+        <p class="footer-sub">用影像记录灵魂曾被触碰的痕迹</p>
+      </div>
+      <p class="footer-right">封面数据来自 MyAnimeList · Jikan API</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ── MODAL ── -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-wrapper">
+    <button class="modal-close" onclick="closeModal()">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <div class="modal glass-card" id="modal">
+      <div id="modalBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
