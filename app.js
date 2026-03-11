@@ -17,6 +17,7 @@ const DEFAULT_ANIME = [
   { id:'paranoia', malId:323,   title:'妄想代理人',                en:'Paranoia Agent',                year:2004, score:9.1, tag:'心理',  review:'', episodes:13, genre:'心理 / 悬疑' },
   { id:'bebop',    malId:1,     title:'星际牛仔',                  en:'Cowboy Bebop',                  year:1998, score:9.5, tag:'科幻',  review:'3,2,1 让我们出发。', episodes:26, genre:'科幻 / 爵士' },
   { id:'tatami',   malId:7088,  title:'四叠半神话大系',             en:'Tatami Galaxy',                 year:2010, score:9.2, tag:'日常',  review:'', episodes:11, genre:'青春 / 奇幻' },
+  { id:'aot', malId:16498, title:'进击的巨人', en:'Attack on Titan', year:2013, score:9.0, tag:'战斗', review:'自由的代价是什么？这部番用最残酷的方式告诉你答案。', episodes:25, genre:'黑暗 / 战斗', featured:false },
 ];
 
 // ── STATE ─────────────────────────────────
